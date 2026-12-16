@@ -1,0 +1,32 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- %USERPROFILE%\Desktop\lab2\lab14-ai-qa\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: %USERPROFILE%\Desktop\lab2\lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 23 items
+
+tests_ai/test_validators.py::test_is_valid_email[one-at-and-one-domain-dot] PASSED [  4%]
+tests_ai/test_validators.py::test_is_valid_email[multiple-domain-dots] PASSED [  8%]
+tests_ai/test_validators.py::test_is_valid_email[missing-at] PASSED      [ 13%]
+tests_ai/test_validators.py::test_is_valid_email[multiple-at-signs] PASSED [ 17%]
+tests_ai/test_validators.py::test_is_valid_email[dot-only-before-at] PASSED [ 21%]
+tests_ai/test_validators.py::test_is_valid_email[empty-local-part] PASSED [ 26%]
+tests_ai/test_validators.py::test_is_valid_email[blocked-domain] PASSED  [ 30%]
+tests_ai/test_validators.py::test_is_valid_email[subdomain-of-blocked-domain] PASSED [ 34%]
+tests_ai/test_validators.py::test_is_valid_email[blocked-domain-as-prefix] PASSED [ 39%]
+tests_ai/test_validators.py::test_is_valid_email[uppercase-domain] PASSED [ 43%]
+tests_ai/test_validators.py::test_is_valid_email[domain-with-only-a-dot] PASSED [ 47%]
+tests_ai/test_validators.py::test_password_strength[empty] PASSED        [ 52%]
+tests_ai/test_validators.py::test_password_strength[seven-with-letter-and-digit] PASSED [ 56%]
+tests_ai/test_validators.py::test_password_strength[eight-with-letter-and-digit] PASSED [ 60%]
+tests_ai/test_validators.py::test_password_strength[nine-with-letter-and-digit] PASSED [ 65%]
+tests_ai/test_validators.py::test_password_strength[eight-without-digit] PASSED [ 69%]
+tests_ai/test_validators.py::test_password_strength[eight-without-letter] PASSED [ 73%]
+tests_ai/test_validators.py::test_password_strength[eight-without-either-category] PASSED [ 78%]
+tests_ai/test_validators.py::test_password_strength[nine-without-digit] PASSED [ 82%]
+tests_ai/test_validators.py::test_password_strength[nine-without-letter] PASSED [ 86%]
+tests_ai/test_validators.py::test_password_strength[exactly-one-letter-and-one-digit] PASSED [ 91%]
+tests_ai/test_validators.py::test_password_strength[spaces-count-toward-length] PASSED [ 95%]
+tests_ai/test_validators.py::test_password_strength[non-ascii-letter-and-digit] PASSED [100%]
+
+============================= 23 passed in 0.15s ==============================

@@ -14,5 +14,21 @@ test(`id локатор — ${DEMO}`, async ({ page }) => {
   await page.locator('#loginBtn').click();
 });
 
-// TODO Ажил 3: AI-ийн санал болгосон (self-healing) локатортой тест
-// TODO Ажил 3: getByRole('button', { name: 'Нэвтрэх' }) семантик локатортой тест
+test('v2 бүтэцтэй локатор', async ({ page }) => {
+  await page.goto(pageUrl('demo-v2.html'));
+  const button = page.locator('form.auth-form button');
+  await expect(button).toHaveCount(1);
+
+  await test.step('Товчны class солигдоход локатор хэвээр ажиллана', async () => {
+    await button.evaluate((element) => { element.className = 'restyled'; });
+    await expect(button).toHaveCount(1);
+  });
+  await button.click();
+});
+
+test(`семантик локатор — ${DEMO}`, async ({ page }) => {
+  await page.goto(pageUrl(DEMO));
+  const button = page.getByRole('button', { name: 'Нэвтрэх' });
+  await expect(button).toHaveCount(1);
+  await button.click();
+});

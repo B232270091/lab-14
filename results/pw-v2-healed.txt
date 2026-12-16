@@ -1,0 +1,6 @@
+
+Running 1 test using 1 worker
+
+  ok 1 [chromium] › tests_pw\login.spec.ts:17:5 › v2 бүтэцтэй локатор (579ms)
+
+  1 passed (3.3s)
