@@ -1,0 +1,127 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- %USERPROFILE%\Desktop\lab2\lab14-ai-qa\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: %USERPROFILE%\Desktop\lab2\lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 23 items
+
+tests_ai/test_validators.py::test_is_valid_email[one-at-and-one-domain-dot] PASSED [  4%]
+tests_ai/test_validators.py::test_is_valid_email[multiple-domain-dots] PASSED [  8%]
+tests_ai/test_validators.py::test_is_valid_email[missing-at] PASSED      [ 13%]
+tests_ai/test_validators.py::test_is_valid_email[multiple-at-signs] FAILED [ 17%]
+tests_ai/test_validators.py::test_is_valid_email[dot-only-before-at] FAILED [ 21%]
+tests_ai/test_validators.py::test_is_valid_email[empty-local-part] FAILED [ 26%]
+tests_ai/test_validators.py::test_is_valid_email[blocked-domain] PASSED  [ 30%]
+tests_ai/test_validators.py::test_is_valid_email[subdomain-of-blocked-domain] PASSED [ 34%]
+tests_ai/test_validators.py::test_is_valid_email[blocked-domain-as-prefix] PASSED [ 39%]
+tests_ai/test_validators.py::test_is_valid_email[uppercase-domain] PASSED [ 43%]
+tests_ai/test_validators.py::test_is_valid_email[domain-with-only-a-dot] PASSED [ 47%]
+tests_ai/test_validators.py::test_password_strength[empty] PASSED        [ 52%]
+tests_ai/test_validators.py::test_password_strength[seven-with-letter-and-digit] PASSED [ 56%]
+tests_ai/test_validators.py::test_password_strength[eight-with-letter-and-digit] PASSED [ 60%]
+tests_ai/test_validators.py::test_password_strength[nine-with-letter-and-digit] PASSED [ 65%]
+tests_ai/test_validators.py::test_password_strength[eight-without-digit] PASSED [ 69%]
+tests_ai/test_validators.py::test_password_strength[eight-without-letter] PASSED [ 73%]
+tests_ai/test_validators.py::test_password_strength[eight-without-either-category] PASSED [ 78%]
+tests_ai/test_validators.py::test_password_strength[nine-without-digit] PASSED [ 82%]
+tests_ai/test_validators.py::test_password_strength[nine-without-letter] PASSED [ 86%]
+tests_ai/test_validators.py::test_password_strength[exactly-one-letter-and-one-digit] PASSED [ 91%]
+tests_ai/test_validators.py::test_password_strength[spaces-count-toward-length] PASSED [ 95%]
+tests_ai/test_validators.py::test_password_strength[non-ascii-letter-and-digit] PASSED [100%]
+
+================================== FAILURES ===================================
+___________________ test_is_valid_email[multiple-at-signs] ____________________
+
+email = 'a@b@c.co', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="one-at-and-one-domain-dot"),
+            pytest.param("a.b@sub.example.co", True, id="multiple-domain-dots"),
+            # With no @, the rules about either side of it cannot be tested independently.
+            pytest.param("a.b.co", False, id="missing-at"),
+            pytest.param("a@b@c.co", False, id="multiple-at-signs"),
+            pytest.param("a.b@co", False, id="dot-only-before-at"),
+            pytest.param("@b.co", False, id="empty-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            # Interpret the block as an exact, case-sensitive match of the domain text.
+            pytest.param("a@sub.test.com", True, id="subdomain-of-blocked-domain"),
+            pytest.param("a@test.com.example", True, id="blocked-domain-as-prefix"),
+            pytest.param("a@TEST.COM", True, id="uppercase-domain"),
+            # The dot requirement is literal and does not require domain labels.
+            pytest.param("a@.", True, id="domain-with-only-a-dot"),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+>       assert validators.is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x000002AD95239B20>('a@b@c.co')
+E        +    where <function is_valid_email at 0x000002AD95239B20> = validators.is_valid_email
+
+tests_ai\test_validators.py:25: AssertionError
+___________________ test_is_valid_email[dot-only-before-at] ___________________
+
+email = 'a.b@co', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="one-at-and-one-domain-dot"),
+            pytest.param("a.b@sub.example.co", True, id="multiple-domain-dots"),
+            # With no @, the rules about either side of it cannot be tested independently.
+            pytest.param("a.b.co", False, id="missing-at"),
+            pytest.param("a@b@c.co", False, id="multiple-at-signs"),
+            pytest.param("a.b@co", False, id="dot-only-before-at"),
+            pytest.param("@b.co", False, id="empty-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            # Interpret the block as an exact, case-sensitive match of the domain text.
+            pytest.param("a@sub.test.com", True, id="subdomain-of-blocked-domain"),
+            pytest.param("a@test.com.example", True, id="blocked-domain-as-prefix"),
+            pytest.param("a@TEST.COM", True, id="uppercase-domain"),
+            # The dot requirement is literal and does not require domain labels.
+            pytest.param("a@.", True, id="domain-with-only-a-dot"),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+>       assert validators.is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x000002AD95239B20>('a.b@co')
+E        +    where <function is_valid_email at 0x000002AD95239B20> = validators.is_valid_email
+
+tests_ai\test_validators.py:25: AssertionError
+____________________ test_is_valid_email[empty-local-part] ____________________
+
+email = '@b.co', expected = False
+
+    @pytest.mark.parametrize(
+        ("email", "expected"),
+        [
+            pytest.param("a@b.co", True, id="one-at-and-one-domain-dot"),
+            pytest.param("a.b@sub.example.co", True, id="multiple-domain-dots"),
+            # With no @, the rules about either side of it cannot be tested independently.
+            pytest.param("a.b.co", False, id="missing-at"),
+            pytest.param("a@b@c.co", False, id="multiple-at-signs"),
+            pytest.param("a.b@co", False, id="dot-only-before-at"),
+            pytest.param("@b.co", False, id="empty-local-part"),
+            pytest.param("a@test.com", False, id="blocked-domain"),
+            # Interpret the block as an exact, case-sensitive match of the domain text.
+            pytest.param("a@sub.test.com", True, id="subdomain-of-blocked-domain"),
+            pytest.param("a@test.com.example", True, id="blocked-domain-as-prefix"),
+            pytest.param("a@TEST.COM", True, id="uppercase-domain"),
+            # The dot requirement is literal and does not require domain labels.
+            pytest.param("a@.", True, id="domain-with-only-a-dot"),
+        ],
+    )
+    def test_is_valid_email(email, expected):
+>       assert validators.is_valid_email(email) is expected
+E       AssertionError: assert True is False
+E        +  where True = <function is_valid_email at 0x000002AD95239B20>('@b.co')
+E        +    where <function is_valid_email at 0x000002AD95239B20> = validators.is_valid_email
+
+tests_ai\test_validators.py:25: AssertionError
+=========================== short test summary info ===========================
+FAILED tests_ai/test_validators.py::test_is_valid_email[multiple-at-signs] - ...
+FAILED tests_ai/test_validators.py::test_is_valid_email[dot-only-before-at]
+FAILED tests_ai/test_validators.py::test_is_valid_email[empty-local-part] - A...
+======================== 3 failed, 20 passed in 0.33s =========================

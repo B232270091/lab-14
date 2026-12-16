@@ -1,0 +1,30 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- %USERPROFILE%\Desktop\lab2\lab14-ai-qa\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: %USERPROFILE%\Desktop\lab2\lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 21 items
+
+tests_ai_code_only/test_validators.py::test_is_valid_email[alice@example.com-True] PASSED [  4%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[alice.example.com-False] PASSED [  9%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[test.com-False] PASSED [ 14%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[-False] PASSED [ 19%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[@-True] PASSED [ 23%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[alice@@example.com-True] PASSED [ 28%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[alice@test.com-False] PASSED [ 33%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[@test.com-False] PASSED [ 38%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[alice@example.com@test.com-False] PASSED [ 42%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[alice@sub.test.com-True] PASSED [ 47%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[alice@TEST.COM-True] PASSED [ 52%]
+tests_ai_code_only/test_validators.py::test_is_valid_email[alice@test.com -True] PASSED [ 57%]
+tests_ai_code_only/test_validators.py::test_password_strength[-weak] PASSED [ 61%]
+tests_ai_code_only/test_validators.py::test_password_strength[abc1234-weak] PASSED [ 66%]
+tests_ai_code_only/test_validators.py::test_password_strength[abc12345-strong] PASSED [ 71%]
+tests_ai_code_only/test_validators.py::test_password_strength[abc123456-strong] PASSED [ 76%]
+tests_ai_code_only/test_validators.py::test_password_strength[abcdefgh-medium] PASSED [ 80%]
+tests_ai_code_only/test_validators.py::test_password_strength[12345678-medium] PASSED [ 85%]
+tests_ai_code_only/test_validators.py::test_password_strength[!!!!!!!!-medium] PASSED [ 90%]
+tests_ai_code_only/test_validators.py::test_password_strength[abcdefg\xb2-strong] PASSED [ 95%]
+tests_ai_code_only/test_validators.py::test_password_strength[1234567\xe9-strong] PASSED [100%]
+
+============================= 21 passed in 0.16s ==============================
