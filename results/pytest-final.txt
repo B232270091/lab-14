@@ -1,0 +1,51 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- %USERPROFILE%\Desktop\lab2\lab14-ai-qa\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: %USERPROFILE%\Desktop\lab2\lab14-ai-qa
+configfile: pyproject.toml
+testpaths: tests_ai, test_check_staff.py
+collecting ... collected 41 items
+
+tests_ai/test_validators.py::test_is_valid_email[one-at-and-one-domain-dot] PASSED [  2%]
+tests_ai/test_validators.py::test_is_valid_email[multiple-domain-dots] PASSED [  4%]
+tests_ai/test_validators.py::test_is_valid_email[missing-at] PASSED      [  7%]
+tests_ai/test_validators.py::test_is_valid_email[multiple-at-signs] PASSED [  9%]
+tests_ai/test_validators.py::test_is_valid_email[dot-only-before-at] PASSED [ 12%]
+tests_ai/test_validators.py::test_is_valid_email[empty-local-part] PASSED [ 14%]
+tests_ai/test_validators.py::test_is_valid_email[blocked-domain] PASSED  [ 17%]
+tests_ai/test_validators.py::test_is_valid_email[subdomain-of-blocked-domain] PASSED [ 19%]
+tests_ai/test_validators.py::test_is_valid_email[blocked-domain-as-prefix] PASSED [ 21%]
+tests_ai/test_validators.py::test_is_valid_email[uppercase-domain] PASSED [ 24%]
+tests_ai/test_validators.py::test_is_valid_email[domain-with-only-a-dot] PASSED [ 26%]
+tests_ai/test_validators.py::test_password_strength[empty] PASSED        [ 29%]
+tests_ai/test_validators.py::test_password_strength[seven-with-letter-and-digit] PASSED [ 31%]
+tests_ai/test_validators.py::test_password_strength[eight-with-letter-and-digit] PASSED [ 34%]
+tests_ai/test_validators.py::test_password_strength[nine-with-letter-and-digit] PASSED [ 36%]
+tests_ai/test_validators.py::test_password_strength[eight-without-digit] PASSED [ 39%]
+tests_ai/test_validators.py::test_password_strength[eight-without-letter] PASSED [ 41%]
+tests_ai/test_validators.py::test_password_strength[eight-without-either-category] PASSED [ 43%]
+tests_ai/test_validators.py::test_password_strength[nine-without-digit] PASSED [ 46%]
+tests_ai/test_validators.py::test_password_strength[nine-without-letter] PASSED [ 48%]
+tests_ai/test_validators.py::test_password_strength[exactly-one-letter-and-one-digit] PASSED [ 51%]
+tests_ai/test_validators.py::test_password_strength[spaces-count-toward-length] PASSED [ 53%]
+tests_ai/test_validators.py::test_password_strength[non-ascii-letter-and-digit] PASSED [ 56%]
+test_check_staff.py::test_u1_exact_duplicate_flags_only_lower_row PASSED [ 58%]
+test_check_staff.py::test_u2_reused_id_for_different_person_flags_lower_row PASSED [ 60%]
+test_check_staff.py::test_uniqueness_distinct_rows_without_id_conflict PASSED [ 63%]
+test_check_staff.py::test_completeness_flags_blank_and_confusable_placeholder PASSED [ 65%]
+test_check_staff.py::test_completeness_allows_blank_optional_fields PASSED [ 68%]
+test_check_staff.py::test_validity_rejects_malformed_fields_and_future_hire_date PASSED [ 70%]
+test_check_staff.py::test_validity_rejects_non_iso_hire_date PASSED      [ 73%]
+test_check_staff.py::test_validity_accepts_cyrillic_room_suffix_and_as_of_hire_date PASSED [ 75%]
+test_check_staff.py::test_missing_values_are_not_recounted_as_format_violations PASSED [ 78%]
+test_check_staff.py::test_consistency_rejects_whitespace_latin_confusable_and_unknown_categories PASSED [ 80%]
+test_check_staff.py::test_consistency_accepts_hyphenated_cyrillic_name_and_listed_categories PASSED [ 82%]
+test_check_staff.py::test_accuracy_flags_unknown_id_and_wrong_name_separately PASSED [ 85%]
+test_check_staff.py::test_accuracy_accepts_exact_reference_and_skips_missing_unit_name PASSED [ 87%]
+test_check_staff.py::test_timeliness_flags_day_before_two_year_boundary PASSED [ 90%]
+test_check_staff.py::test_timeliness_accepts_exact_two_year_boundary PASSED [ 92%]
+test_check_staff.py::test_unparseable_date_only_triggers_validity_rule PASSED [ 95%]
+test_check_staff.py::test_k_anonymity_counts_singleton_combinations PASSED [ 97%]
+test_check_staff.py::test_k_anonymity_no_singletons_in_repeated_group PASSED [100%]
+
+============================= 41 passed in 0.18s ==============================

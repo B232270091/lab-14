@@ -1,0 +1,27 @@
+============================= test session starts =============================
+platform win32 -- Python 3.12.15, pytest-8.4.2, pluggy-1.7.0 -- %USERPROFILE%\Desktop\lab2\lab14-ai-qa\venv\Scripts\python.exe
+cachedir: .pytest_cache
+rootdir: %USERPROFILE%\Desktop\lab2\lab14-ai-qa
+configfile: pyproject.toml
+collecting ... collected 18 items
+
+test_check_staff.py::test_u1_exact_duplicate_flags_only_lower_row PASSED [  5%]
+test_check_staff.py::test_u2_reused_id_for_different_person_flags_lower_row PASSED [ 11%]
+test_check_staff.py::test_uniqueness_distinct_rows_without_id_conflict PASSED [ 16%]
+test_check_staff.py::test_completeness_flags_blank_and_confusable_placeholder PASSED [ 22%]
+test_check_staff.py::test_completeness_allows_blank_optional_fields PASSED [ 27%]
+test_check_staff.py::test_validity_rejects_malformed_fields_and_future_hire_date PASSED [ 33%]
+test_check_staff.py::test_validity_rejects_non_iso_hire_date PASSED      [ 38%]
+test_check_staff.py::test_validity_accepts_cyrillic_room_suffix_and_as_of_hire_date PASSED [ 44%]
+test_check_staff.py::test_missing_values_are_not_recounted_as_format_violations PASSED [ 50%]
+test_check_staff.py::test_consistency_rejects_whitespace_latin_confusable_and_unknown_categories PASSED [ 55%]
+test_check_staff.py::test_consistency_accepts_hyphenated_cyrillic_name_and_listed_categories PASSED [ 61%]
+test_check_staff.py::test_accuracy_flags_unknown_id_and_wrong_name_separately PASSED [ 66%]
+test_check_staff.py::test_accuracy_accepts_exact_reference_and_skips_missing_unit_name PASSED [ 72%]
+test_check_staff.py::test_timeliness_flags_day_before_two_year_boundary PASSED [ 77%]
+test_check_staff.py::test_timeliness_accepts_exact_two_year_boundary PASSED [ 83%]
+test_check_staff.py::test_unparseable_date_only_triggers_validity_rule PASSED [ 88%]
+test_check_staff.py::test_k_anonymity_counts_singleton_combinations PASSED [ 94%]
+test_check_staff.py::test_k_anonymity_no_singletons_in_repeated_group PASSED [100%]
+
+============================= 18 passed in 0.11s ==============================
